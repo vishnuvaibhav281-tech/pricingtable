@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced Animated Pricing Table</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Quicksand:700,400" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Quicksand', Arial, sans-serif;
+      background: linear-gradient(-70deg, #25b79f, #20a4d3, #f9e075, #fffbe9);
+      background-size: 400% 400%;
+      animation: gradientMove 16s ease-in-out infinite;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    @keyframes gradientMove {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+    .pricing-table {
+      display: flex;
+      gap: 32px;
+      align-items: flex-end;
+      margin: 70px auto 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+    .price-card {
+      position: relative;
+      width: 320px;
+      border-radius: 32px;
+      background: rgba(255,255,255,0.22);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 40px 0 rgba(50, 200, 190, 0.14), 0 1.5px 6px #0d4d4d56;
+      border: 2.2px solid rgba(32,164,211,0.19);
+      margin-bottom: 30px;
+      overflow: hidden;
+      animation: fadeSlideUp 1.2s cubic-bezier(.78,.18,.14,1.01) both;
+      opacity: 0;
+    }
+    .price-card:nth-child(1) {animation-delay:0.25s;}
+    .price-card:nth-child(2) {animation-delay:0.5s;}
+    .price-card:nth-child(3) {animation-delay:0.75s;}
+    @keyframes fadeSlideUp {
+      0% {opacity: 0; transform: translateY(70px) scale(0.92);}
+      85% {opacity: 1; transform: translateY(-9px) scale(1.08);}
+      100% {opacity: 1; transform: translateY(0) scale(1);}
+    }
+    .price-card.popular {
+      border: 3px solid #ffc700;
+      background: linear-gradient(140deg, #fffbe9 78%, #f5e2ff 100%);
+      box-shadow: 0 22px 72px 3px #ffc70066;
+      transform: scale(1.09) rotate(-1deg);
+      animation: floatingPulse 2.3s infinite alternate, fadeSlideUp 1.2s both;
+    }
+    @keyframes floatingPulse {
+      to { box-shadow: 0 34px 88px 9px #ffc70099, 0 0 24px #ffc70048;}
+    }
+    .badge {
+      position: absolute;
+      right: 22px;
+      top: 18px;
+      background: linear-gradient(90deg,#ffd700 30%, #fdd663 75%);
+      color: #108481;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 7px 24px;
+      border-radius: 18px;
+      letter-spacing: 1.5px;
+      box-shadow: 0 2px 14px #ffd70044, 0 1.5px 7px #fdd66344;
+      animation: badgePulse 1.5s infinite alternate;
+      border: 2px solid #fff4;
+      z-index: 2;
+    }
+    @keyframes badgePulse {
+      0% {transform: scale(1);}
+      100% {transform: scale(1.14);}
+    }
+    .plan-icon {
+      margin: 0 auto 27px;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(110deg, #20a4d3 0%, #25b79f 100%);
+      box-shadow: 0 6px 24px #0b4f4f44;
+      font-size: 31px;
+      color: #fff;
+      transition: transform 0.36s cubic-bezier(.45,1.6,.68,.83);
+      animation: iconFloat 2s infinite alternate;
+      cursor: pointer;
+    }
+    .price-card.popular .plan-icon {
+      background: linear-gradient(110deg,#ffd700 50%, #fffbe9 90%);
+      color: #20a4d3;
+      animation: iconBounce 1.17s infinite alternate;
+    }
+    .plan-icon:hover {
+      transform: scale(1.22) rotate(-10deg);
+      box-shadow: 0 16px 36px #ffd70094;
+      background: linear-gradient(110deg,#fdd663 50%, #ffd700 90%);
+      color: #086d6f;
+    }
+    @keyframes iconFloat {to {transform: translateY(-12px) scale(1.11);}}
+    @keyframes iconBounce {to {transform: translateY(-12px) scale(1.21) rotate(-7deg);}
+    }
+    .plan-name {
+      margin: 0 0 14px 0;
+      font-size: 29px;
+      font-weight: bold;
+      color: #126e76;
+      letter-spacing: 2px;
+    }
+    .price {
+      font-size: 39px;
+      font-weight: 900;
+      margin: 24px 0 22px 0;
+      background: linear-gradient(90deg,#25b79f 19%, #20a4d3 68%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 2.5px;
+      animation: pricePulse 2.5s infinite alternate;
+    }
+    @keyframes pricePulse {
+      0% {filter:brightness(1);}
+      100% {filter:brightness(1.30);}
+    }
+    .price-card.popular .price {
+      background: linear-gradient(90deg,#ffd700 30%, #ffbb55 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: pricePulseGold 2s infinite alternate;
+    }
+    @keyframes pricePulseGold {
+      0% {filter:brightness(1);}
+      100% {filter:brightness(1.35);}
+    }
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 26px 0;
+      text-align: left;
+      font-size: 19px;
+    }
+    .features li {
+      margin: 13px 0 0 0;
+      position: relative;
+      padding-left: 32px;
+      color: #15797b;
+      animation: featPulse 2.2s infinite alternate;
+    }
+    @keyframes featPulse {
+      60% {color:#20a4d3;}
+    }
+    .features li::before {
+      content: "";
+      position: absolute;
+      left: 8px; top: 8px;
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      background: linear-gradient(120deg,#25b79f 60%, #20a4d3 100%);
+      box-shadow: 0 0 7px #20a4d399;
+      animation: featIconGlow 2.9s infinite alternate;
+    }
+    @keyframes featIconGlow {
+      to {
+        box-shadow: 0 0 15px #20a4d399;
+        background: linear-gradient(120deg,#f9e075 70%, #20a4d3 100%);
+      }
+    }
+    .price-card.popular .features li {color: #b08b12;}
+    .price-card.popular .features li::before {
+      background: linear-gradient(110deg,#ffd700 65%, #ffbb55 100%);
+      box-shadow: 0 0 19px #ffd70099;
+      animation: featIconPulse 1.5s infinite alternate;
+    }
+    @keyframes featIconPulse {
+      to {
+        box-shadow: 0 0 23px #ffd700;
+        background: linear-gradient(120deg,#ffd700 74%, #ffbb55 100%);
+      }
+    }
+    /* Ripple button effect */
+    .price-card button {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(90deg,#20a4d3 54%, #25b79f 100%);
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 28px;
+      padding: 14px 38px;
+      cursor: pointer;
+      box-shadow: 0 3px 14px #20a4d364, 0 1px 5px #25b79f60;
+      margin-top: 22px;
+      transition: background 0.34s, color 0.23s, box-shadow 0.23s, transform 0.23s;
+      letter-spacing: 1px;
+      z-index: 1;
+    }
+    .price-card button:active::after {
+      content: '';
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 4px; height: 4px;
+      opacity: 0.25;
+      border-radius: 50%;
+      background: #fff;
+      animation: rippleBtn 0.6s linear;
+      z-index: 2;
+    }
+    @keyframes rippleBtn {
+      20% {opacity: 0.4;}
+      100% {width: 160px; height: 160px; opacity: 0;}
+    }
+    .price-card button:hover {
+      background: linear-gradient(90deg,#ffd700 60%, #ffbb55 100%);
+      color: #086d6f;
+      box-shadow: 0 8px 24px #ffd70090;
+      transform: scale(1.06) translateY(-3px) rotate(-2deg);
+    }
+    .price-card.popular button {
+      background: linear-gradient(90deg,#ffd700 66%, #ffbb55 100%);
+      color: #086d6f;
+      border: 2px solid #20a4d3;
+    }
+    .price-card.popular button:active::after {
+      background: #ffd700;
+    }
+    .price-card.popular button:hover {
+      background: linear-gradient(90deg,#20a4d3 30%, #25b79f 100%);
+      color: #ffbb55;
+      box-shadow: 0 8px 24px #20a4d390;
+      transform: scale(1.09) translateY(-3px) rotate(-2deg);
+    }
+    @media only screen and (max-width: 1100px) {
+      .pricing-table {flex-direction: column; align-items: center;}
+      .price-card {width: 92%; max-width: 400px;}
+    }
+  </style>
+</head>
+<body>
+  <section class="pricing-table">
+    <div class="price-card">
+      <div class="plan-icon">🌱</div>
+      <div class="plan-name">Starter</div>
+      <div class="price">₹199</div>
+      <ul class="features">
+        <li>Single User Licence</li>
+        <li>Email & Chat Support</li>
+        <li>Light Feature Set</li>
+      </ul>
+      <button>Get Starter</button>
+    </div>
+    <div class="price-card popular">
+      <div class="badge">POPULAR</div>
+      <div class="plan-icon">⚡</div>
+      <div class="plan-name">Boost</div>
+      <div class="price">₹499</div>
+      <ul class="features">
+        <li>Up to 10 Users</li>
+        <li>Priority Support</li>
+        <li>All Boosted Features</li>
+      </ul>
+      <button>Choose Boost</button>
+    </div>
+    <div class="price-card">
+      <div class="plan-icon">🚀</div>
+      <div class="plan-name">Unlimited</div>
+      <div class="price">₹1299</div>
+      <ul class="features">
+        <li>No User Limit</li>
+        <li>24x7 Dedicated Support</li>
+        <li>Advanced Power Features</li>
+      </ul>
+      <button>Go Unlimited</button>
+    </div>
+  </section>
+</body>
+</html>
